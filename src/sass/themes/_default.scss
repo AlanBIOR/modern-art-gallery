@@ -1,0 +1,13 @@
+@use "../abstracts/variables" as *;
+
+html * {
+    font-family: $body-font;
+}
+ 
+body {
+    overflow-x: hidden;
+} 
+
+img {
+    width: 100%;
+}

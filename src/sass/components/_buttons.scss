@@ -1,0 +1,36 @@
+@use '../abstracts/mixins' as *;
+@use '../abstracts/variables' as *;
+
+.btn {
+    @include buttom-general();
+    &.location {
+        img {
+            width: 58px;
+        }
+    }
+    // El lado izquierdo (texto)
+    &__text {
+        padding: 26px 32px;
+        background-color: $color-black;
+        color: white;
+    }
+
+    // El lado derecho (flecha)
+    &__icon {
+        padding: 24px;
+        background-color: $color-gold;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    // Efecto Hover (Interacción requerida)
+    &:hover {
+        .btn__text {
+            background-color: $color-gold;
+        }
+        .btn__icon {
+            background-color: $color-black;
+        }
+    }
+}
