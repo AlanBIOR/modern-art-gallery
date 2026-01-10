@@ -28,12 +28,18 @@
     color: $color-dark-grey;
     margin: 20px 0;
     font-size: $body-text-s;
-    font-weight: 400;
+    font-weight: 200;
     line-height: $line-spacing-text-s;
 }
 
-main{
+.main{
     margin: 100px 0;
+
+    @include breakpoint(tablet) {
+        max-width: $bp-desktop;
+        margin: 0 auto;
+    }
+
     .gallery {
         &-intro{
             margin: 15px;
@@ -49,6 +55,20 @@ main{
                 height: 320px; 
                 object-fit: cover;
                 margin: 10px 0;
+            }
+
+            @include breakpoint(tablet) {
+                display: grid;
+                grid-template-columns: 1fr 1.2fr; // El texto un poco más estrecho que la imagen
+                gap: 120px;
+                align-items: center;
+                margin-bottom: 10px;
+                
+                // Invertimos el orden visual: texto a la izquierda, imagen a la derecha
+                grid-template-areas: "content image";
+
+                .intro-content { grid-area: content; }
+                img { grid-area: image; width: 100%; height: 100%; object-fit: cover; }
             }
         }
 
@@ -74,10 +94,72 @@ main{
 
                     .text {
                         color: $bg-fondo;
-                        font-weight: 400;
+                        font-weight: 200;
                     }
                 }
             }
+
+            @include breakpoint(tablet) {
+                display: grid;
+                // Definimos dos columnas: una ancha para la foto alta y una estrecha para el resto
+                grid-template-columns: 1.2fr 1fr; 
+                grid-template-rows: auto auto;
+                gap: 10px;
+                grid-template-areas: 
+                    "tall small"
+                    "tall card";
+
+                // TRUCO: display: contents permite que las imágenes internas se alineen al grid padre
+                .mosaic-images {
+                    display: contents; 
+
+                    img:nth-child(1) { // La imagen de la galería (la alta)
+                        grid-area: tall;
+                        height: 100%;
+                        object-fit: cover;
+                    }
+                    img:nth-child(2) { // La imagen de los focos (la pequeña)
+                        grid-area: small;
+                        height: 100%;
+                        object-fit: cover;
+                    }
+                }
+            }
+            .mosaic-card {
+                grid-area: card;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+        }
+    }
+
+    &.location{
+        margin: 0;
+    }
+    &-location{
+        background-color: $color-black;
+        padding: 25px 15px;
+        color: $bg-fondo;
+        display: flex;
+        flex-direction: column;
+
+        .title-local{
+            font-size: $heading-s;
+            font-weight: 900;
+            padding: 40px 0;
+        }
+        .king-street{
+            color: $color-gold;
+            font-size: $body-text-m;
+            line-height: $line-spacing-text-m;
+            text-transform: uppercase;
+        }
+
+        .text{
+            font-weight: 200;
+            font-size: $body-text-s;
+            color: $bg-fondo;
         }
     }
 }
@@ -104,12 +186,18 @@ main{
             width: 50%;
             height: auto;
 
+            a img {
+                width: 100%;
+            }
+
             &-location {
                 display: flex;
-                gap: 15px;
+                gap: 20px;
+                width: 50%;
+                height: auto;
                 a {
                     img {
-                        width: 80%;
+                        width: 100%;
                         filter: brightness(0);
                     }
                 }
@@ -124,17 +212,51 @@ main{
         img.logo-location{
             filter: brightness(0);
         }
+
+        @include breakpoint(tablet) {
+            flex-direction: row; // Se alinean horizontalmente
+            justify-content: space-between;
+            align-items: center;
+            padding: 60px 40px;
+        }
+
+        @include breakpoint(desktop) {
+            max-width: $bp-desktop;
+            display: flex;
+            justify-content: space-between;
+            margin: 0 auto;
+        }
     }
 
     &-text {
         color: $bg-fondo;
         line-height: $line-spacing-text-s;
+        font-weight: 200;
     }
 
     &-location {
+        margin: 0;
         background-color: $color-gold;
         padding: 30px;
-        margin-top: 150px;
 
+    }
+}
+
+// --- CSS para location ---
+
+.location {
+    margin: 0;
+
+    &-image{
+        img{
+            display: flex;
+            position: relative;
+        }
+
+    }
+
+    &-container {
+        position: absolute;
+        z-index: 1;
     }
 }
