@@ -1,0 +1,98 @@
+@use '../abstracts/mixins' as *;
+@use '../abstracts/variables' as *;
+
+.footer {
+    &-page{
+        background-color: $color-black;
+        padding: 30px;
+        margin-top: 150px;
+    }
+
+    &-container {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        padding: 0 15px;
+        
+        img{
+            width: 40%;
+        }
+
+        .social-nav {
+            display: flex;
+            gap: 20px;
+            width: 50%;
+            height: auto;
+
+            @include breakpoint(tablet){
+                justify-content: flex-end;
+            }
+
+            a img {
+                width: 100%;
+            }
+
+            &-location {
+                display: flex;
+                @include breakpoint (tablet){
+                    justify-content: flex-end;
+                }
+                gap: 20px;
+                width: 50%;
+                height: auto;
+                a {
+                    img {
+                        width: 100%;
+                        filter: brightness(0);
+                    }
+                }
+            }
+        }
+
+        // --- style location ----
+        &-location{
+            color: $color-black;
+        }
+
+        img.logo-location{
+            filter: brightness(0);
+        }
+
+        @include breakpoint(tablet) {
+            flex-direction: row; // Se alinean horizontalmente
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+
+        @include breakpoint(desktop) {
+            max-width: $bp-desktop;
+            display: flex;
+            justify-content: space-between;
+            margin: 0 auto;
+        }
+    }
+
+    &-text {
+        color: $bg-fondo;
+        line-height: $line-spacing-text-s;
+        font-weight: 200;
+
+        @include breakpoint(tablet) {
+            padding-left: 50px;
+        }
+
+        &-location {
+            @include breakpoint(tablet) {
+                padding-left: 50px;
+            }
+        }
+    }
+
+    &-location {
+        margin: 0;
+        background-color: $color-gold;
+        padding: 30px 0;
+
+    }
+}

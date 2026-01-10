@@ -3,19 +3,22 @@
 
 .btn {
     @include buttom-general();
+
     &.location {
         display: flex;
         max-width: 240px;
         img {
-            width: 35px;
+            width: 34.5px;
         }
 
-        @include breakpoint(desktop) {
-            position: absolute;
-            z-index: 5;
-            top: 420px; 
-            right: 320px; 
-            isolation: isolate; // Protege los colores del botón del mix-blend-mode
+        &.index{
+            @include breakpoint(desktop) {
+                position: absolute;
+                z-index: 5;
+                top: 420px; 
+                right: 320px; 
+                isolation: isolate; // Protege los colores del botón del mix-blend-mode
+            }
         }
     }
     // El lado izquierdo (texto)

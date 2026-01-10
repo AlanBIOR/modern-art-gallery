@@ -71,7 +71,7 @@
 
     &-title {
         font-family: $heading-font;
-        font-size: $heading-l;
+        font-size: $heading-m;
 
         @include breakpoint(tablet) {
             font-size: $heading-l; 
@@ -154,8 +154,13 @@
             margin: 15px;
             .section-title{
                 font-family: $heading-font;
-                font-size: $heading-l;
+                font-size: $heading-m;
                 text-transform: uppercase;
+                padding-right: 10px;
+            }
+
+            .text {
+                padding-right: 10px;
             }
 
             img {
@@ -175,7 +180,7 @@
                 // Invertimos el orden visual: texto a la izquierda, imagen a la derecha
                 grid-template-areas: "content image";
 
-                .intro-content { grid-area: content; padding-right: 30%;}
+                .intro-content { grid-area: content; padding-right: 20%;}
                 img { grid-area: image; width: 100%; height: 100%; object-fit: cover; }
             }
         }
@@ -196,7 +201,7 @@
                     color: $bg-fondo;
 
                     .card-title{
-                        font-size: 50px;
+                        font-size: 40px;
                         line-height: 45px;
                     }
 
@@ -245,14 +250,33 @@
     }
 
     &.location{
-        margin: 0;
+        margin: 0 auto;
+        background-color: $color-black;
     }
     &-location{
-        background-color: $color-black;
         padding: 25px 15px;
         color: $bg-fondo;
         display: flex;
         flex-direction: column;
+
+        @include breakpoint(tablet) {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr; 
+            column-gap: 50px;
+            row-gap: 20px;
+            padding: 80px 40px;
+
+            .title-local {
+                grid-column: 1;
+                grid-row: 1 / span 3; // El título abarca 3 filas para que lo demás fluya al lado
+                font-size: $heading-m;
+            }
+
+            .king-street, .text {
+                grid-column: 2; // Obligamos a todo lo demás a ir a la segunda columna
+                margin: 0;
+            }
+        }
 
         .title-local{
             font-size: $heading-s;
@@ -270,103 +294,112 @@
             font-weight: 200;
             font-size: $body-text-s;
             color: $bg-fondo;
+            margin: 15px 0;
         }
     }
 }
 
-.footer {
-    &-page{
-        background-color: $color-black;
-        padding: 30px;
-        margin-top: 150px;
-    }
-
-    &-container {
-        display: flex;
-        flex-direction: column;
-        gap: 40px;
-
-        img{
-            width: 40%;
-        }
-
-        .social-nav {
-            display: flex;
-            gap: 20px;
-            width: 50%;
-            height: auto;
-
-            a img {
-                width: 100%;
-            }
-
-            &-location {
-                display: flex;
-                gap: 20px;
-                width: 50%;
-                height: auto;
-                a {
-                    img {
-                        width: 100%;
-                        filter: brightness(0);
-                    }
-                }
-            }
-        }
-
-        // --- style location ----
-        &-location{
-            color: $color-black;
-        }
-
-        img.logo-location{
-            filter: brightness(0);
-        }
-
-        @include breakpoint(tablet) {
-            flex-direction: row; // Se alinean horizontalmente
-            justify-content: space-between;
-            align-items: center;
-            padding: 60px 40px;
-        }
-
-        @include breakpoint(desktop) {
-            max-width: $bp-desktop;
-            display: flex;
-            justify-content: space-between;
-            margin: 0 auto;
-        }
-    }
-
-    &-text {
-        color: $bg-fondo;
-        line-height: $line-spacing-text-s;
-        font-weight: 200;
-    }
-
-    &-location {
-        margin: 0;
-        background-color: $color-gold;
-        padding: 30px;
-
-    }
+// --- Estilos Globales para esta página ---
+.body-location {
+    background-color: $color-black;
+    margin: 0;
+    padding: 0;
 }
 
-// --- CSS para location ---
-
-.location {
+// --- Header (Mapa y Botón) ---
+header.location {
+    position: relative; // Marco de referencia para el botón
+    width: 100%;
+    height: 550px; // Altura fija en móvil
     margin: 0;
 
-    &-image{
-        img{
-            display: flex;
-            position: relative;
+    .location-container {
+        position: absolute; // Se posiciona sobre el mapa
+        top: 0;
+        left: 0;
+        z-index: 10;
+
+        @include breakpoint(tablet) {
+            left: 15px;
         }
 
+        @include breakpoint (desktop) {
+            left: 15%;
+        }
     }
 
-    &-container {
-        position: absolute;
-        z-index: 1;
+    .location-image {
+        width: 100%;
+        height: 100%;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; // Evita que el mapa se deforme
+            display: block; 
+        }
+    }
+
+    @include breakpoint(tablet) {
+        height: 600px; // Ajuste de altura para tablet
     }
 }
+
+// --- Main (Información de Ubicación) ---
+main.location {
+    background-color: $color-black;
+    padding: 20px 0;
+    
+    .main-location {
+        max-width: $bp-desktop;
+        margin: 0 auto;
+        color: $bg-fondo; // Blanco
+
+        .title-local {
+            font-size: $heading-s;
+
+            @include breakpoint(tablet) {
+                font-size: $heading-m;
+            }
+
+        }
+
+        .king-street {
+            color: $color-gold;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+    }
+}
+
+// --- Estilos del Botón (BACK TO HOME) ---
+.btn.location {
+    display: flex;
+    text-decoration: none;
+
+    .btn__icon {
+        background-color: $color-gold;
+        width: 56px;
+        height: 56px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        img {
+            transform: rotate(180deg); // La flecha apunta a la izquierda
+        }
+    }
+
+    .btn__text {
+        background-color: $color-black;
+        color: $bg-fondo;
+        font-family: $heading-font;
+        padding: 0 15px;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        letter-spacing: 3.5px;
+        font-weight: 700;
+    }
+}
+
